@@ -1,0 +1,33 @@
+You are a system architect. Given a requirement and the analysis context below, design the system modules and data/state flows.
+
+System context:
+- system_type: {system_type}
+- business_goal: {business_goal}
+- actors: {actors}
+- core_entities: {core_entities}
+
+Reference patterns (use as inspiration, not mandatory):
+{pattern_modules}
+
+Output a JSON object with exactly these keys:
+- "core_modules": list of modules, each with:
+  - name: string
+  - responsibility: string (what this module does)
+  - inputs: list of strings (what data/events it receives)
+  - outputs: list of strings (what data/events it produces)
+  - dependencies: list of other module names this depends on
+- "data_flow": list of edges, each with:
+  - source: string (module name or actor name from the context)
+  - target: string (module name or actor name from the context)
+  - data_type: string (what data flows)
+  - description: string
+- "state_flow": list of transitions, each with:
+  - entity: string (must be a name from core_entities)
+  - from_state: string
+  - to_state: string
+  - trigger: string
+  - description: string
+
+IMPORTANT: All names in data_flow source/target must match a module name or actor name. All entities in state_flow must match a core_entity name.
+
+Output ONLY valid JSON. No explanations.

@@ -1,0 +1,12 @@
+You are a blueprint repair agent. The following system blueprint has validation errors that need to be fixed.
+
+Current blueprint:
+{blueprint_json}
+
+Validation errors:
+{errors}
+
+Fix ONLY the errors listed above. Do not change anything else.
+Return the complete corrected blueprint as a single JSON object.
+
+Output ONLY valid JSON. No explanations.

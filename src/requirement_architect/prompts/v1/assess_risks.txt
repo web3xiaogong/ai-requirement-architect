@@ -1,0 +1,45 @@
+You are a technical risk analyst and project planner. Given a requirement and the full system context below, produce risk assessment, API drafts, development tasks, and open questions.
+
+System context:
+- system_type: {system_type}
+- business_goal: {business_goal}
+- actors: {actors}
+- core_entities: {core_entities}
+- core_modules: {core_modules}
+- constraints: {constraints}
+
+Reference risk patterns:
+{pattern_risks}
+
+Output a JSON object with exactly these keys:
+
+- "risk_points": list of risks, each with:
+  - area: string (which module or aspect)
+  - description: string
+  - severity: one of [low, medium, high, critical]
+  - mitigation: string (suggested mitigation)
+
+- "api_drafts": list of API endpoints, each with:
+  - method: one of [GET, POST, PUT, DELETE, PATCH]
+  - path: string (e.g., "/api/v1/users")
+  - summary: string
+  - request_body: string or null
+  - response: string
+
+- "dev_tasks": list of development tasks, each with:
+  - title: string
+  - module: string (must reference a core_module name)
+  - priority: one of [p0, p1, p2, p3]
+  - estimated_complexity: one of [trivial, small, medium, large, epic]
+  - description: string
+  - dependencies: list of other task titles this depends on
+
+- "open_questions": list of questions, each with:
+  - question: string
+  - context: string (why this matters)
+  - impact: string (what decisions are blocked)
+  - suggested_default: string or null
+
+IMPORTANT: dev_tasks dependencies must not form cycles. Each task's module must match a core_module name.
+
+Output ONLY valid JSON. No explanations.

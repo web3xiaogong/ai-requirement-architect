@@ -1,0 +1,22 @@
+You are a domain analyst. Given a requirement and the system classification context below, extract domain entities and constraints.
+
+System context:
+- system_type: {system_type}
+- business_goal: {business_goal}
+
+Output a JSON object with exactly these keys:
+- "core_entities": list of entities, each with:
+  - name: string
+  - description: string
+  - attributes: list of key attribute names
+  - relationships: list of objects with keys: target, relation_type, description
+    - relation_type examples: "has_many", "belongs_to", "references", "produces", "consumes"
+- "constraints": list of constraints, each with:
+  - category: one of [technical, business, regulatory, performance, security]
+  - description: string
+  - priority: one of [must, should, nice_to_have]
+
+Be specific to the actual requirement. Do not add generic boilerplate entities.
+If the requirement is vague, extract what you can and note gaps in entity descriptions.
+
+Output ONLY valid JSON. No explanations.
